@@ -1,24 +1,151 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uz">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>O'zimizni taksi</title>
+    <title>O'zimizni Taksi Driver</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Manrope:wght@500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <div class="conainer">
-      <h2 id="count">3000</h2>
-      <p id="time">00:00</p>
-      <div class="main-buttons">
-        <button onclick="stopbtn()" id="stopbtn">⏹️ To'xtatish</button>
-        <button onclick="start()" id="start" class="yakunlashbtn">
-          ▶️ Boshlash
-        </button>
-      </div>
+    <div class="app-shell">
+      <div class="bg-orb orb-one"></div>
+      <div class="bg-orb orb-two"></div>
+
+      <main class="phone-frame">
+        <section class="hero-card">
+          <div class="hero-top">
+            <div class="profile-wrap">
+              <img
+                src="userpic.jpg"
+                alt="Haydovchi rasmi"
+                class="avatar"
+                id="profileAvatar"
+              />
+              <div>
+                <p class="eyebrow">Bugungi smena</p>
+                <h1 id="profileName">Haydovchi</h1>
+                <div class="profile-meta">
+                  <span id="profileUsername">@username</span>
+                  <span id="profileId">ID: -</span>
+                </div>
+              </div>
+            </div>
+            <button id="statusToggle" class="status-chip online" type="button">
+              <span class="status-dot"></span>
+              Online
+            </button>
+          </div>
+
+          <div class="hero-grid">
+            <article class="hero-metric spotlight">
+              <p>Driver holati</p>
+              <h2 id="earningsValue">Mini App tayyor</h2>
+              <span id="rideState">Bot bilan integratsiya qilinmoqda</span>
+            </article>
+            <article class="hero-metric">
+              <p>Online vaqt</p>
+              <h3 id="timerValue">00:00:00</h3>
+            </article>
+            <article class="hero-metric">
+              <p>Telegram tili</p>
+              <h3 id="profileLanguage">uz</h3>
+            </article>
+            <article class="hero-metric">
+              <p>Telegram status</p>
+              <h3 id="profilePremium">Standart</h3>
+            </article>
+          </div>
+        </section>
+
+        <section class="map-card">
+          <div class="map-header">
+            <div>
+              <p class="eyebrow">Joriy hudud</p>
+              <h2 id="currentRegion">Telegram WebApp orqali aniqlanadi</h2>
+            </div>
+            <div class="route-pill">5 km radius</div>
+          </div>
+
+          <div class="map-surface clean-map">
+            <div class="map-grid"></div>
+            <div class="driver-pin">Siz</div>
+            <div class="map-empty-state">
+              <strong>Fake buyurtmalar olib tashlandi</strong>
+              <p>
+                Bu joy backenddan real lokatsiya va real buyurtmalar kelganda
+                to'ldiriladi.
+              </p>
+            </div>
+          </div>
+
+          <div class="quick-stats">
+            <div>
+              <strong id="nearbyCount">0 ta</strong>
+              <span>real buyurtma ulanmagan</span>
+            </div>
+            <div>
+              <strong id="miniAppState">Ulangan</strong>
+              <span>Telegram WebApp</span>
+            </div>
+            <div>
+              <strong id="driverMode">Online</strong>
+              <span>haydovchi holati</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="active-ride-card">
+          <div class="section-head compact">
+            <div>
+              <p class="eyebrow">WebApp holati</p>
+              <h2 id="activeRideTitle">Buyurtmalar backenddan kutilmoqda</h2>
+            </div>
+            <span id="activeRideBadge" class="ride-badge idle">Demo emas</span>
+          </div>
+
+          <div class="ride-steps">
+            <div class="ride-step active">
+              <span>1</span>
+              <div>
+                <strong>Telegram user olindi</strong>
+                <p>Profil ma'lumotlari Mini App ichida ko'rsatildi</p>
+              </div>
+            </div>
+            <div class="ride-step">
+              <span>2</span>
+              <div>
+                <strong>Bot bilan aloqa</strong>
+                <p>Status va actionlar `sendData` orqali yuboriladi</p>
+              </div>
+            </div>
+            <div class="ride-step">
+              <span>3</span>
+              <div>
+                <strong>Real buyurtmalar</strong>
+                <p>Keyingi bosqichda backenddan chizib beriladi</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="ride-actions">
+            <button id="pauseShift" class="secondary-action" type="button">
+              Holatni almashtirish
+            </button>
+            <button id="finishRide" class="primary-action" type="button">
+              Botga signal yuborish
+            </button>
+          </div>
+        </section>
+      </main>
     </div>
-    <div id="end" class="end"></div>
-    <div class="owerlay"></div>
+
     <script src="script.js"></script>
   </body>
 </html>
